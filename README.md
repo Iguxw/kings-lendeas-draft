@@ -1,38 +1,27 @@
 # Kings Lêndeas
 
-Plataforma de gestão e transmissão de campeonatos de League of Legends, desenvolvida por Igor Santos. A organização acompanha o campeonato em um painel privado e prepara as cenas que vão ao ar no OBS.
+Plataforma web para organizar e transmitir campeonatos independentes de League of Legends. Desenvolvi o projeto para conectar o que acontece nos bastidores, do cadastro de equipes ao registro dos resultados, com o que o público acompanha no OBS Studio.
 
-- **Campeonato** — cadastro de equipes e jogadores, calendário, fases, chaveamento e resultados.
-- **Draft** — salas para capitães, picks e bans, cronômetro e regras Normal, Fearless e Ironman.
-- **Transmissão** — placar, draft, chaveamento, estatísticas e outras cenas para fontes de navegador no OBS.
-- **Partida ao vivo** — conector do observador para ler dados da API local do jogo e alimentar o overlay em tempo real.
+## O desafio
 
-## Estrutura
+Numa transmissão ao vivo, a organização precisa saber qual partida vem a seguir, os capitães precisam conduzir o draft e a transmissão precisa mostrar o placar correto. O Kings Lêndeas reúne essas etapas em um fluxo compartilhado, reduzindo a necessidade de repetir as mesmas informações em cada tela.
 
-| Diretório | Conteúdo |
-| --- | --- |
-| [arena/](arena/) | Painel, salas, regras de competição, banco de dados e interfaces de transmissão |
-| [arena/connector/](arena/connector/) | Código-fonte do conector do observador |
-| [gateway/](gateway/) | Gateway de transmissão, com controle de acesso por saída e etapa |
+## Como desenvolvi o projeto
 
-A Arena usa TypeScript, React, Vinext/Next.js e Cloudflare D1 com Drizzle. As cenas do OBS são páginas web em 1920 × 1080.
+1. **Mapeei o fluxo do campeonato.** Organizei o trabalho em cadastro, criação de fases, agendamento, preparação da série, draft, confirmação do resultado e atualização da transmissão.
+2. **Modelei a competição.** Estruturei campeonatos, fases e séries para apoiar formatos diferentes. A organização pode definir fases de grupos ou eliminatórias, configurar séries em melhor de um, três ou cinco jogos e acompanhar o avanço no chaveamento.
+3. **Implementei a sala de draft.** Separei as ações dos capitães das decisões da organização. A sala orienta o turno de cada equipe, acompanha o tempo e aplica as regras da série, como o Fearless, que restringe o uso de campeões já escolhidos em jogos anteriores.
+4. **Preparei as cenas para o OBS.** Criei saídas de placar, draft, chaveamento, espera, próxima partida e estatísticas. Cada cena mostra as informações necessárias para aquele momento da transmissão.
+5. **Validei as transições.** Testei cenários como trocar os lados das equipes, pausar e retomar o cronômetro e avançar uma equipe após a confirmação do resultado. Essas transições são importantes porque afetam ao mesmo tempo o painel, os capitães e as telas que vão ao ar.
 
-## Executar a Arena localmente
+## Uma partida na prática
 
-Use Node.js 22.13 ou superior. Na raiz do repositório, execute:
+Em uma série fictícia em melhor de três, a organização agenda a partida entre **Equipe Azul** e **Equipe Vermelha** e prepara as cenas do OBS. Os capitães fazem as escolhas e os banimentos na sala de draft, enquanto a transmissão acompanha a composição das equipes. Após cada jogo, a organização confirma o vencedor, e o placar da série é atualizado. Quando uma equipe chega a duas vitórias, o resultado alimenta o chaveamento.
 
-```sh
-cd arena
-npm ci
-npm run dev
-```
+## Tecnologias
 
-Abra [http://localhost:5173](http://localhost:5173). O ambiente local usa autenticação de desenvolvimento. Os recursos que dependem da Riot, do gateway ou de uma publicação hospedada precisam da configuração da sua própria instância.
+**TypeScript** e **React** na aplicação web, **Drizzle** e **Cloudflare D1** na persistência dos dados e **OBS Studio** na transmissão, com cenas exibidas como fontes de navegador.
 
-Para hospedar os dois componentes, configure os IDs nos manifestos de hospedagem, os endereços da Arena e do gateway e as credenciais do servidor. Consulte os guias da [Arena](arena/README.md), do [gateway](gateway/README.md) e do [conector](arena/connector/README.md).
+---
 
-## Testes
-
-Na pasta `arena/`, rode `node --test tests/*.test.mjs`. Na pasta `gateway/`, rode `node --test security.test.mjs worker/live-test.mjs`.
-
-Projeto independente, sem afiliação com a Riot Games.
+Este repositório apresenta o Kings Lêndeas como projeto de portfólio. O exemplo usa equipes fictícias. Projeto independente da Riot Games.
