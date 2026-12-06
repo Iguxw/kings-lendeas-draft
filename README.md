@@ -18,10 +18,14 @@ Numa transmissão ao vivo, a organização precisa saber qual partida vem a segu
 
 Em uma série fictícia em melhor de três, a organização agenda a partida entre **Equipe Azul** e **Equipe Vermelha** e prepara as cenas do OBS. Os capitães fazem as escolhas e os banimentos na sala de draft, enquanto a transmissão acompanha a composição das equipes. Após cada jogo, a organização confirma o vencedor, e o placar da série é atualizado. Quando uma equipe chega a duas vitórias, o resultado alimenta o chaveamento.
 
+## Exemplo em código
+
+Veja a [amostra executável de chaveamento](exemplos/chaveamento/README.md) para acompanhar quatro equipes fictícias das semifinais à final. A pasta inclui o código, a demonstração e os testes de avanço e validação de resultados.
+
 ## Tecnologias
 
 **TypeScript** e **React** na aplicação web, **Drizzle** e **Cloudflare D1** na persistência dos dados e **OBS Studio** na transmissão, com cenas exibidas como fontes de navegador.
 
 ---
 
-Este repositório apresenta o Kings Lêndeas como projeto de portfólio. O exemplo usa equipes fictícias. Projeto independente da Riot Games.
+Este repositório apresenta o Kings Lêndeas como projeto de portfólio. Os exemplos usam equipes fictícias. Projeto independente da Riot Games.
